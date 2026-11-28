@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#153a37">
+    <title>Book a Campus Room | University</title>
+    <link rel="stylesheet" href="Booking.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">University</span>Visitor Rooms</div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+        <div class="hero-content">
+            <p class="eyebrow">University campus visitors</p>
+            <h1>Book a campus room</h1>
+        </div>
+    </section>
+
+    <main>
+        <form class="booking-panel" id="booking-form">
+            <div class="field">
+                <label for="guest-name">Visitor name</label>
+                <input id="guest-name" name="guestName" type="text" autocomplete="name" maxlength="80" placeholder="Your full name" required>
+            </div>
+            <div class="field">
+                <label for="check-in">Arrival date</label>
+                <input id="check-in" name="checkIn" type="date" required>
+            </div>
+            <div class="field">
+                <label for="check-out">Departure date</label>
+                <input id="check-out" name="checkOut" type="date" required>
+            </div>
+            <div class="field">
+                <label for="room-type">Guest room</label>
+                <select id="room-type" name="roomType" required>
+                    <option value="standard">Standard guest room</option>
+                    <option value="ensuite">Ensuite guest room</option>
+                    <option value="accessible">Guest room with pantry</option>
+                </select>
+            </div>
+            <button class="submit-button" type="submit">Book room</button>
+        </form>
+        <p id="form-message" class="message" role="status" aria-live="polite"></p>
+
+        <section aria-labelledby="availability-title">
+            <div class="section-heading">
+                <div>
+                    <h2 id="availability-title">Available rooms</h2>
+                </div>
+                <div class="date-hint" id="date-hint"></div>
+            </div>
+            <div class="room-grid" id="room-grid"></div>
+        </section>
+
+        <div class="below-grid">
+            <section class="bookings-panel" aria-labelledby="bookings-title">
+                <h2 class="panel-title" id="bookings-title">Your bookings <span class="booking-count" id="booking-count">0 active</span></h2>
+                <div class="booking-list" id="booking-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>University Visitor Rooms</footer>
+
+    <script src="Booking.js" defer></script>
+</body>
+</html>
